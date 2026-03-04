@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useGitStore } from "../store/gitStore";
 import { useUiStore } from "../store/uiStore";
 import type { SubmoduleEntry } from "../types";

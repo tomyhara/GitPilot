@@ -1,7 +1,7 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useGitStore } from "../store/gitStore";
 import { useUiStore } from "../store/uiStore";
-import type { DiffHunk, DiffLine } from "../types";
+import type { DiffHunk } from "../types";
 import { buildHunkPatch } from "../utils";
 import styles from "./DiffViewPanel.module.css";
 
@@ -15,17 +15,6 @@ function BinaryFileIndicator() {
   return <div className={styles.placeholder}>Binary file — no diff available</div>;
 }
 
-// CD-007: Collapsible context region
-function ContextLine({ line, oldNo, newNo }: { line: DiffLine; oldNo?: number; newNo?: number }) {
-  return (
-    <div className={styles.ctxLine}>
-      <span className={styles.lineNo}>{oldNo ?? ""}</span>
-      <span className={styles.lineNo}>{newNo ?? ""}</span>
-      <span className={styles.lineContent}>&nbsp;{line.content}</span>
-    </div>
-  );
-}
-
 interface HunkViewProps {
   hunk: DiffHunk;
   filePath: string;
@@ -33,10 +22,9 @@ interface HunkViewProps {
 }
 
 function HunkView({ hunk, filePath, staged }: HunkViewProps) {
-  const { stageHunk, discardHunk } = useGitStore();
+  const { stageHunk, discardHunk, stageLines } = useGitStore();
   const { addToast } = useUiStore();
   const [selectedLines, setSelectedLines] = useState<Set<number>>(new Set());
-  const { stageLines } = useGitStore();
 
   const handleStageHunk = async () => {
     const patch = buildHunkPatch(filePath, hunk.header, hunk.lines);

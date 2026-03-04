@@ -1,7 +1,19 @@
-import React from "react";
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+
+vi.mock("../../ipc", () => ({
+  stashList: vi.fn(),
+  stashApply: vi.fn().mockResolvedValue(undefined),
+  stashPop: vi.fn().mockResolvedValue(undefined),
+  stashDrop: vi.fn().mockResolvedValue(undefined),
+  getDiff: vi.fn().mockResolvedValue([]),
+  getAheadBehind: vi.fn().mockResolvedValue([0, 0]),
+}));
+
+import * as ipc from "../../ipc";
+import { useGitStore } from "../../store/gitStore";
+import StashPanel from "../StashPanel";
 
 const mockStashes = [
   {
@@ -19,19 +31,6 @@ const mockStashes = [
     sha: "stash1sha",
   },
 ];
-
-vi.mock("../../ipc", () => ({
-  stashList: vi.fn().mockResolvedValue(mockStashes),
-  stashApply: vi.fn().mockResolvedValue(undefined),
-  stashPop: vi.fn().mockResolvedValue(undefined),
-  stashDrop: vi.fn().mockResolvedValue(undefined),
-  getDiff: vi.fn().mockResolvedValue([]),
-  getAheadBehind: vi.fn().mockResolvedValue([0, 0]),
-}));
-
-import * as ipc from "../../ipc";
-import { useGitStore } from "../../store/gitStore";
-import StashPanel from "../StashPanel";
 
 describe("StashPanel", () => {
   beforeEach(() => {

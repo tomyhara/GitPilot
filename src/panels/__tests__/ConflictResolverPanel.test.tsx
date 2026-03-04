@@ -1,4 +1,3 @@
-import React from "react";
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -68,7 +67,7 @@ describe("ConflictResolverPanel", () => {
   it("CR-008: conflict count displayed in header", () => {
     useGitStore.setState({ selectedFile: conflictedFile });
     render(<ConflictResolverPanel />);
-    // "0 conflicts remaining" when no parsed conflicts
-    expect(screen.getByText(/conflict/i)).toBeInTheDocument();
+    // "0 conflicts remaining" when no parsed conflicts — check aria-live region
+    expect(screen.getByText(/remaining/i)).toBeInTheDocument();
   });
 });

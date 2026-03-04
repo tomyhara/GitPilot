@@ -1,4 +1,3 @@
-import React from "react";
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -43,9 +42,9 @@ describe("FileListPanel", () => {
   it("CF-001: renders staged and unstaged sections with correct file counts", () => {
     render(<FileListPanel />);
 
-    // Section headers
-    expect(screen.getByText(/Staged/i)).toBeInTheDocument();
-    expect(screen.getByText(/Unstaged/i)).toBeInTheDocument();
+    // Section headers (exact match to avoid /Staged/i matching "Unstaged")
+    expect(screen.getByText("Staged")).toBeInTheDocument();
+    expect(screen.getByText("Unstaged")).toBeInTheDocument();
 
     // File paths
     expect(screen.getByTitle("src/main.rs")).toBeInTheDocument();

@@ -26,8 +26,6 @@ describe("branchColor", () => {
   it("should return different colors for different branch names", () => {
     const colorMain = branchColor("main");
     const colorFeature = branchColor("feature/authentication-overhaul");
-    // While not guaranteed for all pairs, these specific names should differ
-    const allSame = colorMain === colorFeature;
     // At least they should be valid CSS colors
     expect(colorMain).toMatch(/^#[0-9a-f]{6}$/i);
     expect(colorFeature).toMatch(/^#[0-9a-f]{6}$/i);

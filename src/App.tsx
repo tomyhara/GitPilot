@@ -1,5 +1,5 @@
-import React, { useEffect } from "react";
-import { Layout, Model } from "flexlayout-react";
+import { useEffect } from "react";
+import { Layout, Model, TabNode } from "flexlayout-react";
 import Toolbar from "./components/Toolbar";
 import FileListPanel from "./panels/FileListPanel";
 import DiffViewPanel from "./panels/DiffViewPanel";
@@ -13,7 +13,7 @@ import { useUiStore } from "./store/uiStore";
 import { defaultLayout } from "./layout/defaultLayout";
 import "flexlayout-react/style/light.css";
 
-const panelMap: Record<string, React.FC> = {
+const panelMap: Record<string, () => JSX.Element> = {
   FileList: FileListPanel,
   DiffView: DiffViewPanel,
   CommitLog: CommitLogPanel,
@@ -31,7 +31,7 @@ export default function App() {
     document.body.dataset.theme = theme;
   }, [theme]);
 
-  const factory = (node: { getComponent: () => string | undefined }) => {
+  const factory = (node: TabNode) => {
     const component = node.getComponent();
     if (!component) return null;
     const Panel = panelMap[component];
@@ -46,7 +46,7 @@ export default function App() {
       <div style={{ flex: 1, position: "relative" }}>
         <Layout
           model={layoutModel}
-          factory={factory as Parameters<typeof Layout>[0]["factory"]}
+          factory={factory}
           onModelChange={(m) => setModel(m)}
         />
       </div>

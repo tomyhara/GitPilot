@@ -25,7 +25,7 @@ export const defaultLayout: IJsonModel = {
         ],
       },
       {
-        type: "column",
+        type: "row",
         weight: 75,
         children: [
           {

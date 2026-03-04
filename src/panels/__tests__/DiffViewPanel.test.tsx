@@ -1,6 +1,5 @@
-import React from "react";
 import { describe, it, expect, beforeEach, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 vi.mock("../../ipc", () => ({
@@ -81,9 +80,9 @@ describe("DiffViewPanel", () => {
     });
     render(<DiffViewPanel />);
 
-    // Line numbers and content
-    expect(screen.getByText('    println!("hello");')).toBeInTheDocument();
-    expect(screen.getByText('    println!("old");')).toBeInTheDocument();
+    // Line content — use function matcher to handle leading whitespace normalization
+    expect(screen.getByText((t) => t === 'println!("hello");')).toBeInTheDocument();
+    expect(screen.getByText((t) => t === 'println!("old");')).toBeInTheDocument();
   });
 
   // CD-002: Render side-by-side diff

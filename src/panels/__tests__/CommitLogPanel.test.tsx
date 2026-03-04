@@ -1,6 +1,5 @@
-import React from "react";
 import { describe, it, expect, beforeEach, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 vi.mock("../../ipc", () => ({
@@ -29,7 +28,7 @@ describe("CommitLogPanel", () => {
   beforeEach(() => {
     useGitStore.setState({
       log: [],
-      repoPath: "/repo",
+      repoPath: null,
     });
     vi.clearAllMocks();
   });

@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { open } from "@tauri-apps/plugin-dialog";
 import { useGitStore } from "../store/gitStore";
 import { useUiStore } from "../store/uiStore";

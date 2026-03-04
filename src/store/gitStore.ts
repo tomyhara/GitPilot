@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { FileEntry, FileDiff, LogEntry, BranchEntry, StatusResult } from "../types";
+import type { FileEntry, FileDiff, LogEntry, BranchEntry } from "../types";
 import * as ipc from "../ipc";
 
 interface GitState {

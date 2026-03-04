@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useGitStore } from "../store/gitStore";
 import { useUiStore } from "../store/uiStore";
 import { commitMsgLength } from "../utils";

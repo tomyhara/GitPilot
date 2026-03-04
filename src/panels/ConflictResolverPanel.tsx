@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useGitStore } from "../store/gitStore";
 import { useUiStore } from "../store/uiStore";
 import styles from "./ConflictResolverPanel.module.css";
@@ -11,47 +11,12 @@ interface ConflictRegion {
   isResolved: boolean;
 }
 
-function parseConflicts(content: string): ConflictRegion[] {
-  const regions: ConflictRegion[] = [];
-  const lines = content.split("\n");
-  let inOurs = false;
-  let inTheirs = false;
-  let currentOurs: string[] = [];
-  let currentTheirs: string[] = [];
-
-  for (const line of lines) {
-    if (line.startsWith("<<<<<<<")) {
-      inOurs = true;
-      currentOurs = [];
-      currentTheirs = [];
-    } else if (line.startsWith("=======")) {
-      inOurs = false;
-      inTheirs = true;
-    } else if (line.startsWith(">>>>>>>")) {
-      inTheirs = false;
-      regions.push({
-        index: regions.length,
-        ours: currentOurs,
-        theirs: currentTheirs,
-        resolved: [],
-        isResolved: false,
-      });
-    } else if (inOurs) {
-      currentOurs.push(line);
-    } else if (inTheirs) {
-      currentTheirs.push(line);
-    }
-  }
-  return regions;
-}
-
 // CR-001 to CR-008
 export default function ConflictResolverPanel() {
   const { selectedFile, stageFiles } = useGitStore();
   const { addToast } = useUiStore();
   const [conflicts, setConflicts] = useState<ConflictRegion[]>([]);
   const [currentConflict, setCurrentConflict] = useState(0);
-  const [centerContent, setCenterContent] = useState("");
 
   const unresolvedCount = conflicts.filter((c) => !c.isResolved).length;
 
@@ -149,28 +114,24 @@ export default function ConflictResolverPanel() {
         <button
           className={styles.resolveBtn}
           onClick={handleMarkResolved}
-          aria-label="Mark file as resolved"
+          aria-label="Mark as resolved"
         >
           Mark as Resolved
         </button>
       </div>
 
-      {conflicts.length === 0 ? (
-        <div className={styles.placeholder}>
-          No conflicts detected. Select a conflicted file to begin resolving.
+      {/* CR-001: 3-way merge view — ours / center / theirs (always shown when file selected) */}
+      <div className={styles.threeWay}>
+        <div className={styles.pane}>
+          <div className={styles.paneHeader}>Current (Ours)</div>
+          <pre className={styles.paneContent}>
+            {conflicts[currentConflict]?.ours.join("\n") ?? ""}
+          </pre>
         </div>
-      ) : (
-        /* CR-001: 3-way merge view — ours / center / theirs */
-        <div className={styles.threeWay}>
-          <div className={styles.pane}>
-            <div className={styles.paneHeader}>Current (Ours)</div>
-            <pre className={styles.paneContent}>
-              {conflicts[currentConflict]?.ours.join("\n")}
-            </pre>
-          </div>
-          <div className={`${styles.pane} ${styles.centerPane}`}>
-            <div className={styles.paneHeader}>
-              Merge Result
+        <div className={`${styles.pane} ${styles.centerPane}`}>
+          <div className={styles.paneHeader}>
+            Merge Result
+            {conflicts.length > 0 && (
               <div className={styles.acceptButtons}>
                 {/* CR-002 */}
                 <button onClick={() => handleAcceptOurs(currentConflict)} title="Accept Current">
@@ -185,8 +146,14 @@ export default function ConflictResolverPanel() {
                   Theirs →
                 </button>
               </div>
+            )}
+          </div>
+          {conflicts.length === 0 ? (
+            <div className={styles.placeholder}>
+              No conflicts detected. Select a conflicted file to begin resolving.
             </div>
-            {/* CR-005: Manual edit in center pane */}
+          ) : (
+            /* CR-005: Manual edit in center pane */
             <textarea
               className={styles.centerEditor}
               value={conflicts[currentConflict]?.resolved.join("\n") ?? ""}
@@ -202,15 +169,15 @@ export default function ConflictResolverPanel() {
               }}
               aria-label="Merge result editor"
             />
-          </div>
-          <div className={styles.pane}>
-            <div className={styles.paneHeader}>Incoming (Theirs)</div>
-            <pre className={styles.paneContent}>
-              {conflicts[currentConflict]?.theirs.join("\n")}
-            </pre>
-          </div>
+          )}
         </div>
-      )}
+        <div className={styles.pane}>
+          <div className={styles.paneHeader}>Incoming (Theirs)</div>
+          <pre className={styles.paneContent}>
+            {conflicts[currentConflict]?.theirs.join("\n") ?? ""}
+          </pre>
+        </div>
+      </div>
     </div>
   );
 }

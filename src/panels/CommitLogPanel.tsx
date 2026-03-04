@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useGitStore } from "../store/gitStore";
 import { useUiStore } from "../store/uiStore";
 import type { LogEntry } from "../types";
@@ -71,7 +71,6 @@ function CommitRow({ entry, isSelected, onSelect, dateFormat }: CommitRowProps) 
 // CL-001 to CL-007
 export default function CommitLogPanel() {
   const { log, loadLog, repoPath } = useGitStore();
-  const { diffMode } = useUiStore();
   const [filter, setFilter] = useState("");
   const [filterType, setFilterType] = useState<"message" | "author">("message");
   const [selectedSha, setSelectedSha] = useState<string | null>(null);

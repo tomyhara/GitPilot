@@ -1,6 +1,4 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
-import { invoke } from "@tauri-apps/api/core";
-
 // We test the store by mocking IPC calls
 vi.mock("../../ipc", () => ({
   getStatus: vi.fn(),

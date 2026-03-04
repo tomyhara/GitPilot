@@ -1,16 +1,8 @@
-import React from "react";
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
-
-const mockSubmodules = [
-  { path: "lib/module-a", name: "module-a", sha: "abc123def456", status: "Clean" as const },
-  { path: "lib/module-b", name: "module-b", sha: "def456abc123", status: "Modified" as const },
-  { path: "lib/module-c", name: "module-c", sha: "000000000000", status: "Uninitialized" as const },
-];
 
 vi.mock("../../ipc", () => ({
-  getSubmodules: vi.fn().mockResolvedValue(mockSubmodules),
+  getSubmodules: vi.fn(),
   stashList: vi.fn().mockResolvedValue([]),
   getAheadBehind: vi.fn().mockResolvedValue([0, 0]),
   getStatus: vi.fn().mockResolvedValue({ staged: [], unstaged: [] }),
@@ -19,6 +11,12 @@ vi.mock("../../ipc", () => ({
 import * as ipc from "../../ipc";
 import { useGitStore } from "../../store/gitStore";
 import SubmodulePanel from "../SubmodulePanel";
+
+const mockSubmodules = [
+  { path: "lib/module-a", name: "module-a", sha: "abc123def456", status: "Clean" as const },
+  { path: "lib/module-b", name: "module-b", sha: "def456abc123", status: "Modified" as const },
+  { path: "lib/module-c", name: "module-c", sha: "000000000000", status: "Uninitialized" as const },
+];
 
 describe("SubmodulePanel", () => {
   beforeEach(() => {
