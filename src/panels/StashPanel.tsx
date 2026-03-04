@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useGitStore } from "../store/gitStore";
 import { useUiStore } from "../store/uiStore";
 import type { StashEntry } from "../types";
@@ -12,18 +12,18 @@ export default function StashPanel() {
   const { addToast } = useUiStore();
   const [stashes, setStashes] = useState<StashEntry[]>([]);
 
-  const loadStashes = async () => {
+  const loadStashes = useCallback(async () => {
     try {
       const list = await ipc.stashList();
       setStashes(list);
     } catch (e) {
       addToast(`Failed to load stashes: ${e}`, "error");
     }
-  };
+  }, [addToast]);
 
   useEffect(() => {
     if (repoPath) loadStashes();
-  }, [repoPath]);
+  }, [repoPath, loadStashes]);
 
   // CS-002: Apply stash
   const handleApply = async (entry: StashEntry) => {

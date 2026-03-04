@@ -51,4 +51,4 @@ class ResizeObserverMock {
   unobserve() {}
   disconnect() {}
 }
-global.ResizeObserver = ResizeObserverMock;
+(window as unknown as Record<string, unknown>).ResizeObserver = ResizeObserverMock;

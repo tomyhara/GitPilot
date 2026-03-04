@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useGitStore } from "../store/gitStore";
 import { useUiStore } from "../store/uiStore";
 import type { SubmoduleEntry } from "../types";
@@ -23,18 +23,18 @@ export default function SubmodulePanel() {
   const { addToast } = useUiStore();
   const [submodules, setSubmodules] = useState<SubmoduleEntry[]>([]);
 
-  const loadSubmodules = async () => {
+  const loadSubmodules = useCallback(async () => {
     try {
       const list = await ipc.getSubmodules();
       setSubmodules(list);
     } catch (e) {
       addToast(`Failed to load submodules: ${e}`, "error");
     }
-  };
+  }, [addToast]);
 
   useEffect(() => {
     if (repoPath) loadSubmodules();
-  }, [repoPath]);
+  }, [repoPath, loadSubmodules]);
 
   // SM-005: Open submodule as new repo context
   const handleOpenSubmodule = async (sub: SubmoduleEntry) => {
