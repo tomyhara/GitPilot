@@ -1,0 +1,88 @@
+.panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+.list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.stashItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.stashItem:hover {
+  background: var(--color-bg-secondary);
+}
+
+.stashInfo {
+  flex: 1;
+  overflow: hidden;
+}
+
+.stashMessage {
+  display: block;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stashMeta {
+  display: flex;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.stashBranch {
+  font-size: 11px;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+}
+
+.stashDate {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+.stashActions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.actionBtn {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  color: var(--color-text);
+  padding: 3px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.actionBtn:hover {
+  border-color: var(--color-accent);
+}
+
+.dropBtn:hover {
+  border-color: var(--color-deleted);
+  color: var(--color-deleted);
+}
+
+.emptyState {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}

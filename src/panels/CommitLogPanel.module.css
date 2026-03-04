@@ -1,0 +1,122 @@
+.panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.searchBar {
+  display: flex;
+  gap: 4px;
+  padding: 8px;
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.filterType {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  color: var(--color-text);
+  padding: 4px 6px;
+  font-size: 12px;
+}
+
+.searchInput {
+  flex: 1;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  color: var(--color-text);
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+.list {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+  font-size: 13px;
+  overflow: hidden;
+}
+
+.row:hover {
+  background: var(--color-bg-secondary);
+}
+
+.row.selected {
+  background: var(--color-bg-tertiary);
+  border-left: 2px solid var(--color-accent);
+}
+
+.refs {
+  display: flex;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.refBadge {
+  padding: 1px 5px;
+  border-radius: 10px;
+  font-size: 10px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.mergeBadge {
+  display: inline-block;
+  background: var(--color-modified);
+  color: #fff;
+  border-radius: 3px;
+  padding: 0 4px;
+  font-size: 10px;
+  margin-right: 4px;
+}
+
+.message {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.author {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100px;
+}
+
+.date {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sha {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-accent);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.sha:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,132 @@
+/* ─── CSS Custom Properties ───────────────────────────────────────────────── */
+:root {
+  /* Light theme (default) */
+  --color-bg: #ffffff;
+  --color-bg-secondary: #f6f8fa;
+  --color-bg-tertiary: #eaeef2;
+  --color-text: #1f2328;
+  --color-text-secondary: #656d76;
+  --color-border: #d0d7de;
+  --color-accent: #0969da;
+
+  /* Diff colors - light */
+  --color-diff-add-bg: #e6ffed;
+  --color-diff-add-text: #22863a;
+  --color-diff-del-bg: #ffeef0;
+  --color-diff-del-text: #cb2431;
+  --color-diff-ctx-bg: #ffffff;
+
+  /* Status colors */
+  --color-modified: #d29922;
+  --color-added: #2ea043;
+  --color-deleted: #f85149;
+  --color-renamed: #388bfd;
+  --color-untracked: #8b949e;
+  --color-conflicted: #f85149;
+
+  /* UI */
+  --toolbar-height: 44px;
+  --font-mono: "Fira Code", "Cascadia Code", "JetBrains Mono", monospace;
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-size-code: 13px;
+  --border-radius: 6px;
+}
+
+[data-theme="dark"],
+.theme-dark {
+  --color-bg: #0d1117;
+  --color-bg-secondary: #161b22;
+  --color-bg-tertiary: #21262d;
+  --color-text: #e6edf3;
+  --color-text-secondary: #8b949e;
+  --color-border: #30363d;
+  --color-accent: #58a6ff;
+
+  /* Diff colors - dark */
+  --color-diff-add-bg: #033a16;
+  --color-diff-add-text: #3fb950;
+  --color-diff-del-bg: #67060c;
+  --color-diff-del-text: #f85149;
+  --color-diff-ctx-bg: #0d1117;
+
+  /* Status colors */
+  --color-modified: #d29922;
+  --color-added: #3fb950;
+  --color-deleted: #f85149;
+  --color-renamed: #79c0ff;
+  --color-untracked: #8b949e;
+  --color-conflicted: #f85149;
+}
+
+/* ─── Reset ───────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#root {
+  height: 100%;
+}
+
+/* ─── Scrollbars ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-secondary);
+}
+
+/* ─── Reduced motion ─────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Focus styles ───────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ─── FlexLayout overrides ───────────────────────────────────────────────── */
+.flexlayout__layout {
+  background: var(--color-bg);
+}
+
+.flexlayout__tab {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.flexlayout__tabset {
+  background: var(--color-bg-secondary);
+}
+
+.flexlayout__tab_button--selected {
+  background: var(--color-bg) !important;
+  color: var(--color-text) !important;
+}
+
+.flexlayout__splitter {
+  background: var(--color-border);
+}

@@ -1,0 +1,169 @@
+.panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-bg);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-code);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-secondary);
+  flex-shrink: 0;
+}
+
+.filePath {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.similarity {
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+
+.stats {
+  font-size: 12px;
+}
+
+.added { color: var(--color-diff-add-text); }
+.removed { color: var(--color-diff-del-text); }
+
+.modeToggle {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  color: var(--color-text);
+  padding: 2px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.diffArea {
+  flex: 1;
+  overflow: auto;
+}
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-family: var(--font-ui);
+}
+
+.hunk {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.hunkHeader {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  background: var(--color-bg-tertiary);
+  border-top: 1px solid var(--color-border);
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.hunkRange {
+  flex: 1;
+  font-family: var(--font-mono);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hunkActions {
+  display: flex;
+  gap: 4px;
+}
+
+.actionBtn {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  color: var(--color-text);
+  padding: 2px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.actionBtn:hover {
+  border-color: var(--color-accent);
+}
+
+.discardBtn:hover {
+  border-color: var(--color-deleted);
+  color: var(--color-deleted);
+}
+
+.lines {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.line {
+  display: table-row;
+  cursor: pointer;
+}
+
+.line:hover {
+  filter: brightness(1.05);
+}
+
+.lineSelected {
+  outline: 1px solid var(--color-accent);
+}
+
+.line-add {
+  background: var(--color-diff-add-bg);
+}
+
+.line-del {
+  background: var(--color-diff-del-bg);
+}
+
+.line-ctx {
+  background: var(--color-diff-ctx-bg);
+}
+
+.lineNo {
+  display: table-cell;
+  padding: 0 8px;
+  text-align: right;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  min-width: 40px;
+  user-select: none;
+  border-right: 1px solid var(--color-border);
+  vertical-align: top;
+}
+
+.lineSign {
+  display: table-cell;
+  padding: 0 4px;
+  user-select: none;
+  vertical-align: top;
+}
+
+.lineContent {
+  display: table-cell;
+  padding: 0 4px;
+  white-space: pre;
+  width: 100%;
+  vertical-align: top;
+}
